@@ -2,25 +2,302 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Costales Grupo Carzone</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costales Grupo Carzone - Desde Sevilla compartiendo la fe del costalero</title>
     <style>
-        body { font-family: sans-serif; background: #fdfaf1; text-align: center; color: #4a0404; }
-        header { background: #4a0404; color: #d4af37; padding: 20px; border-bottom: 5px solid #d4af37; }
-        .producto { background: white; margin: 20px auto; padding: 20px; width: 80%; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-        .precio { font-weight: bold; font-size: 1.5rem; color: #d4af37; }
+        :root {
+            --oro: #d4af37;
+            --granate: #4a0404;
+            --crema: #fdfaf1;
+            --negro: #121212;
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--crema);
+            color: var(--negro);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        /* Cabecera con estilo de Cartel Cofrade */
+        header {
+            background-color: var(--granate);
+            border-bottom: 5px double var(--oro);
+            color: var(--oro);
+            text-align: center;
+            padding: 4rem 1rem;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 4px 4px 6px rgba(0,0,0,0.7);
+        }
+
+        header p {
+            font-style: italic;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            color: var(--blanco);
+        }
+
+        /* Navegación */
+        nav {
+            display: flex;
+            justify-content: center;
+            background: var(--negro);
+            padding: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 2px solid var(--oro);
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid var(--oro);
+            color: var(--oro);
+            padding: 12px 25px;
+            margin: 0 8px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-family: 'Georgia', serif;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        nav button:hover {
+            background: var(--oro);
+            color: var(--granate);
+        }
+
+        /* Contenedor principal */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 40px;
+            background: var(--blanco);
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            border-radius: 5px;
+            min-height: 70vh;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: var(--granate);
+            border-bottom: 2px solid var(--oro);
+            padding-bottom: 15px;
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+        }
+
+        /* Estilo de Precios y Productos */
+        .price-tag {
+            font-size: 1.6rem;
+            color: var(--granate);
+            font-weight: bold;
+            display: block;
+            margin: 10px 0;
+        }
+
+        .product-card {
+            background: #fff;
+            border: 1px solid #eee;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        /* Galería de Imágenes */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .gallery-item {
+            text-align: center;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            border: 4px solid var(--oro);
+            border-radius: 4px;
+            transition: 0.4s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .content-flex {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .text-box {
+            flex: 1;
+            font-size: 1.2rem;
+        }
+
+        .main-image {
+            max-width: 450px;
+            width: 100%;
+            border: 5px solid var(--oro);
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            background: var(--negro);
+            color: var(--oro);
+            margin-top: 60px;
+            border-top: 4px solid var(--oro);
+        }
+
+        .decor-divider {
+            text-align: center;
+            color: var(--oro);
+            font-size: 2.5rem;
+            margin: 20px 0;
+        }
+
+        .badge-aviso {
+            background: #fdf2f2;
+            border: 2px dashed var(--granate);
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
-    <header><h1>COSTALES GRUPO CARZONE</h1></header>
-    <div class="producto">
-        <h2>Costal de Arpillera</h2>
-        <p>Alta calidad para el costalero.</p>
-        <p class="precio">35,00 €</p>
+
+<header>
+    <h1>Costales Grupo Carzone</h1>
+    <p>Desde Sevilla compartiendo la fe del costalero</p>
+</header>
+
+<nav>
+    <button onclick="showPage('inicio')">Inicio</button>
+    <button onclick="showPage('costales')">Costales</button>
+    <button onclick="showPage('morcillas')">Morcillas</button>
+    <button onclick="showPage('fajas')">Fajas Lumbares</button>
+</nav>
+
+<div class="container">
+
+    <div id="inicio" class="page active">
+        <div class="decor-divider">⚜ ✥ ⚜</div>
+        <h2>Especialistas en el Arte del Costal</h2>
+        <div class="content-flex">
+            <div class="text-box">
+                <p>Bienvenidos a <strong>Costales Grupo Carzone</strong>. Somos artesanos del costal en el corazón de Sevilla. Entendemos que la estación de penitencia exige lo mejor de uno mismo, y por ello fabricamos herramientas que garantizan seguridad, comodidad y devoción.</p>
+                <p>Nuestros materiales han sido probados bajo las trabajaderas más pesadas, asegurando un ajuste perfecto para que tú solo te preocupes de rachear los pies.</p>
+                <p align="center"><em>"Porque el costal es el honor de llevar a Dios sobre tu cuello."</em></p>
+            </div>
+            <img src="http://googleusercontent.com/image_collection/image_retrieval/6441937567605384271_0" class="main-image" alt="Detalle de costal sevillano">
+        </div>
     </div>
-    <div class="producto">
-        <h2>Morcilla Cervical</h2>
-        <p>Protección total en la trabajadera.</p>
-        <p class="precio">15,00 €</p>
+
+    <div id="costales" class="page">
+        <h2>Nuestra Colección de Costales</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/6441937567605384271_1" alt="Costal de Arpillera">
+                <p><strong>Costal Arpillera Tradicional</strong></p>
+                <span class="price-tag">38,00 €</span>
+            </div>
+            <div class="gallery-item">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/6441937567605384271_2" alt="Costal de Lino">
+                <p><strong>Costal de Lino de Grano</strong></p>
+                <span class="price-tag">48,00 €</span>
+            </div>
+            <div class="gallery-item">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/6441937567605384271_3" alt="Costal Estampado">
+                <p><strong>Costal Estampado Carzone</strong></p>
+                <span class="price-tag">55,00 €</span>
+            </div>
+        </div>
+        <div class="text-box" style="margin-top: 40px;">
+            <p>Nuestros costales están hechos con hilos de alta resistencia y se entregan ya lavados y listos para trabajar. ¡Hacemos envíos a toda España!</p>
+        </div>
     </div>
+
+    <div id="morcillas" class="page">
+        <h2>Morcillas de Protección Cervical</h2>
+        <div class="badge-aviso">
+            ⚠️ NOTA IMPORTANTE: Estas morcillas son para el cuello del costalero, diseñadas para amortiguar el peso del paso. ¡No son para comer!
+        </div>
+        <div class="content-flex">
+            <div class="text-box">
+                <p>La morcilla Carzone está fabricada con algodón prensado de alta densidad. Su diseño anatómico protege la séptima vértebra, evitando lesiones y rozaduras durante la cofradía.</p>
+                <hr style="border-color: var(--oro); margin: 20px 0;">
+                <p><strong>Morcilla Estándar:</strong> <span class="price-tag">15,00 €</span></p>
+                <p><strong>Morcilla Extra-Acolchada:</strong> <span class="price-tag">22,00 €</span></p>
+            </div>
+            <img src="http://googleusercontent.com/image_collection/image_retrieval/294455381856375360_0" class="main-image" alt="Morcilla protectora">
+        </div>
+    </div>
+
+    <div id="fajas" class="page">
+        <h2>Fajas Lumbares Profesionales</h2>
+        <div class="content-flex">
+            <img src="http://googleusercontent.com/image_collection/image_retrieval/5087944169865946568_0" class="main-image" alt="Faja de hilo costalero">
+            <div class="text-box">
+                <p>Debajo de la ropa, la faja es tu mejor aliada. En <strong>Costales Grupo Carzone</strong> recomendamos nuestras fajas de hilo trenzado para una sujeción lumbar óptima.</p>
+                <ul>
+                    <li>Faja de hilo de 4 metros: <span class="price-tag">28,00 €</span></li>
+                    <li>Faja Ortopédica Especial: <span class="price-tag">45,00 €</span></li>
+                </ul>
+                <p>Recuerda: Un riñón bien sujeto es clave para una levantá potente y segura.</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p><strong>Costales Grupo Carzone &copy; 2026</strong><br>
+    Sevilla - Cuna del Costalero<br>
+    Huele a incienso, se siente el racheo.</p>
+</footer>
+
+<script>
+    function showPage(pageId) {
+        const pages = document.querySelectorAll('.page');
+        pages.forEach(page => page.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo(0, 0);
+    }
+</script>
+
 </body>
 </html>
